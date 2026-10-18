@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradient -->
+    <radialGradient id="bgGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2506ad" stop-opacity="0.85" />
+      <stop offset="50%" stop-color="#002057" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#070a24" stop-opacity="1" />
+    </radialGradient>
+
+    <!-- Ring Gradients -->
+    <linearGradient id="ringGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff7b00" />
+      <stop offset="50%" stop-color="#7303a7" />
+      <stop offset="100%" stop-color="#00d9ff" />
+    </linearGradient>
+
+    <linearGradient id="ringGrad2" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00d9ff" />
+      <stop offset="70%" stop-color="#2506ad" />
+      <stop offset="100%" stop-color="#ff7b00" />
+    </linearGradient>
+
+    <linearGradient id="textGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#ffedd5" />
+    </linearGradient>
+
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+
+    <pattern id="gridPattern" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#2506ad" stroke-width="0.7" stroke-opacity="0.4" />
+    </pattern>
+  </defs>
+
+  <!-- Background Base -->
+  <circle cx="250" cy="250" r="235" fill="url(#bgGlow)" />
+  <circle cx="250" cy="250" r="235" fill="url(#gridPattern)" />
+
+  <!-- Outer Orbit Rings -->
+  <circle cx="250" cy="250" r="225" fill="none" stroke="url(#ringGrad1)" stroke-width="3" stroke-dasharray="14 8" opacity="0.85" />
+  <circle cx="250" cy="250" r="212" fill="none" stroke="#3044f7" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.6" />
+  <circle cx="250" cy="250" r="190" fill="none" stroke="url(#ringGrad2)" stroke-width="2.5" opacity="0.75" />
+
+  <!-- Decorative Orbit Nodes -->
+  <circle cx="250" cy="25" r="7" fill="#ff7b00" filter="url(#softGlow)" />
+  <circle cx="475" cy="250" r="5" fill="#00d9ff" filter="url(#softGlow)" />
+  <circle cx="100" cy="400" r="6" fill="#7303a7" filter="url(#softGlow)" />
+  <circle cx="390" cy="380" r="5.5" fill="#ff7b00" />
+
+  <!-- Tech Circuit Paths -->
+  <path d="M 70 250 L 140 250 L 165 225 L 210 225" fill="none" stroke="#00d9ff" stroke-width="2" stroke-opacity="0.5" />
+  <circle cx="70" cy="250" r="3" fill="#00d9ff" />
+  <path d="M 430 250 L 360 250 L 335 275 L 290 275" fill="none" stroke="#ff7b00" stroke-width="2" stroke-opacity="0.5" />
+  <circle cx="430" cy="250" r="3" fill="#ff7b00" />
+
+  <!-- Inner Core Circle -->
+  <circle cx="250" cy="250" r="150" fill="#09011b" stroke="url(#ringGrad1)" stroke-width="3.5" filter="url(#softGlow)" />
+
+  <!-- Terminal Header Bar inside core -->
+  <rect x="150" y="145" width="200" height="24" rx="12" fill="#15173c" opacity="0.9" />
+  <circle cx="166" cy="157" r="4" fill="#ff5f56" />
+  <circle cx="180" cy="157" r="4" fill="#ffbd2e" />
+  <circle cx="194" cy="157" r="4" fill="#27c93f" />
+  <text x="255" y="161" font-family="'Courier New', monospace" font-size="11" fill="#94a3b8" text-anchor="middle">&lt;developer /&gt;</text>
+
+  <!-- Large Initials Monogram -->
+  <text x="250" y="278" font-family="'Poppins', sans-serif" font-size="94" font-weight="900" fill="url(#textGrad)" text-anchor="middle" letter-spacing="4">HC</text>
+
+  <!-- Title Subtitle inside Core -->
+  <text x="250" y="320" font-family="'Nunito', sans-serif" font-size="16" font-weight="700" fill="#ff7b00" text-anchor="middle" letter-spacing="3">SOFTWARE DEVELOPER</text>
+  <text x="250" y="344" font-family="'Nunito', sans-serif" font-size="13" font-weight="600" fill="#38bdf8" text-anchor="middle" letter-spacing="1">KL UNIVERSITY • CSE 2029</text>
+
+  <!-- Decorative Brackets -->
+  <path d="M 125 220 L 105 250 L 125 280" fill="none" stroke="#ff7b00" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 375 220 L 395 250 L 375 280" fill="none" stroke="#00d9ff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+</svg>
