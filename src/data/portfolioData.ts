@@ -207,29 +207,33 @@ export const portfolioData: PortfolioConfig = {
     ]
   },
 
-  // Projects section: Quiz Builder with requested repo & live server links
+  // Projects section: QuizBuilder Full-Stack with MongoDB backend
   projects: [
     {
       id: "quiz-builder",
-      title: "Quiz Builder",
-      subtitle: "Interactive Quiz Application",
+      title: "QuizBuilder – Secure Online Examination System",
+      subtitle: "Full-Stack Examination Platform & Admin Dashboard",
       description:
-        "An interactive quiz-building project designed to create and manage quizzes through a user-friendly interface.",
+        "A production-grade, full-stack online examination platform engineered for secure testing. Features full-screen browser lockdown, anti-cheat violation tracking, server-side 40-question randomized sampling, certified backend evaluation against MongoDB Atlas, and a centralized multi-device Admin Dashboard with live monitoring.",
       features: [
-        "Intuitive quiz creation interface with dynamic question and option builder",
-        "Multiple-choice question support with structured response handling",
-        "Clean, responsive layout designed for both desktop and mobile devices",
-        "Modular architecture structured for easy extension with scoring and storage"
+        "Fullscreen browser lockdown & anti-cheat engine: logs warnings and auto-submits on 3 tab-switch or window-blur violations",
+        "Server-side 40-question randomized sampling with answer keys shielded from client inspection",
+        "Real-time progressive option auto-saving directly to MongoDB Atlas cluster during exams",
+        "Certified backend score evaluation, attempt history, and instant performance breakdown",
+        "Centralized Admin Portal with 9 dynamic MongoDB metrics, candidate roster management, and RFC 4180 CSV question import",
+        "Decoupled full-stack architecture with JWT authentication, role-based access control, and production deployment"
       ],
       techStack: {
-        frontend: ["HTML5", "CSS3 / Modern UI", "JavaScript"],
-        tools: ["Git", "GitHub Pages", "VS Code"],
-        architecture: ["Modular Frontend", "DOM Manipulation"]
+        frontend: ["JavaScript (ES6+)", "HTML5", "CSS3 / Responsive UI"],
+        backend: ["Node.js", "Express.js", "JWT Authentication", "REST APIs"],
+        database: ["MongoDB Atlas", "Mongoose ODM", "Aggregation Pipelines"],
+        tools: ["Git", "GitHub", "VS Code", "Vercel", "Render"],
+        architecture: ["Decoupled Full-Stack", "Anti-Cheat Lockdown", "Role-Based Access Control"]
       },
       image: "/assets/images/quiz-builder.jpg",
-      repoUrl: "https://github.com/HariCharan366/Quizbuilder",
-      liveDemoUrl: "https://haricharan366.github.io/Quizbuilder/",
-      status: "Featured Project"
+      repoUrl: "https://github.com/HariCharan366/QuizBuilderDB",
+      liveDemoUrl: "https://quizbuilder-sigma.vercel.app/",
+      status: "Featured Full-Stack Project"
     }
   ],
 
@@ -293,8 +297,8 @@ export const portfolioData: PortfolioConfig = {
     location: "Vijayawada, India",
     // Endpoint for automatic email delivery to haricharandudiki@gmail.com
     formspreeEndpoint: "",
-    emailjsServiceId: "",
-    emailjsTemplateId: "",
-    emailjsPublicKey: ""
+    emailjsServiceId: "service_whiax2k",
+    emailjsTemplateId: "template_3h40l99",
+    emailjsPublicKey: "4axInhIyZurDjQxCn"
   }
 };

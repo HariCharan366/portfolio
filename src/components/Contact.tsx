@@ -63,8 +63,33 @@ export const Contact: React.FC = () => {
 
     let sentSuccessfully = false;
 
-    // 1. Try Formspree if endpoint configured
-    if (contact.formspreeEndpoint && contact.formspreeEndpoint.trim().length > 0) {
+    // 1. Try EmailJS (preferred, matching reference website)
+    if (contact.emailjsServiceId && contact.emailjsTemplateId && contact.emailjsPublicKey) {
+      try {
+        await emailjs.send(
+          contact.emailjsServiceId,
+          contact.emailjsTemplateId,
+          {
+            name: trimmedName,
+            from_name: trimmedName,
+            email: trimmedEmail,
+            from_email: trimmedEmail,
+            message: trimmedMessage,
+            to_name: "Hari Charan",
+            reply_to: trimmedEmail,
+            title: "New Portfolio Message",
+            time: new Date().toLocaleString()
+          },
+          contact.emailjsPublicKey
+        );
+        sentSuccessfully = true;
+      } catch (err) {
+        console.error("EmailJS sending error:", err);
+      }
+    }
+
+    // 2. Try Formspree if configured
+    if (!sentSuccessfully && contact.formspreeEndpoint && contact.formspreeEndpoint.trim().length > 0) {
       try {
         const response = await fetch(contact.formspreeEndpoint, {
           method: "POST",
@@ -83,28 +108,7 @@ export const Contact: React.FC = () => {
           sentSuccessfully = true;
         }
       } catch (err) {
-        console.warn("Formspree attempt:", err);
-      }
-    }
-
-    // 2. Try EmailJS if configured
-    if (!sentSuccessfully && contact.emailjsServiceId && contact.emailjsTemplateId && contact.emailjsPublicKey) {
-      try {
-        await emailjs.send(
-          contact.emailjsServiceId,
-          contact.emailjsTemplateId,
-          {
-            from_name: trimmedName,
-            from_email: trimmedEmail,
-            message: trimmedMessage,
-            to_name: "Hari Charan",
-            reply_to: trimmedEmail
-          },
-          contact.emailjsPublicKey
-        );
-        sentSuccessfully = true;
-      } catch (err) {
-        console.warn("EmailJS attempt:", err);
+        console.error("Formspree sending error:", err);
       }
     }
 
@@ -113,30 +117,29 @@ export const Contact: React.FC = () => {
     if (sentSuccessfully) {
       setFormStatus({
         type: "success",
-        message: "Your message has been sent directly to Hari Charan! Thank you for reaching out."
+        message: "Successfully sent email! Thank you for reaching out, Hari Charan will get back to you soon."
       });
       setFormData({ name: "", email: "", message: "" });
       setTimeout(() => {
         setFormStatus({ type: null, message: "" });
       }, 6000);
     } else {
-      // If neither cloud email service is linked yet, open direct mail client to guarantee delivery
-      const mailtoUrl = `mailto:${contact.email}?subject=${encodeURIComponent(
-        `Portfolio Inquiry from ${trimmedName}`
-      )}&body=${encodeURIComponent(
-        `Name: ${trimmedName}\nEmail: ${trimmedEmail}\n\nMessage:\n${trimmedMessage}`
-      )}`;
+      const hasConfiguredKeys = Boolean(
+        (contact.emailjsServiceId && contact.emailjsTemplateId && contact.emailjsPublicKey) ||
+        (contact.formspreeEndpoint && contact.formspreeEndpoint.trim().length > 0)
+      );
 
-      window.location.href = mailtoUrl;
-
-      setFormStatus({
-        type: "success",
-        message: `Opening your email client to send directly to ${contact.email}. Your message is ready!`
-      });
-      setFormData({ name: "", email: "", message: "" });
-      setTimeout(() => {
-        setFormStatus({ type: null, message: "" });
-      }, 7000);
+      if (!hasConfiguredKeys) {
+        setFormStatus({
+          type: "error",
+          message: "EmailJS is not yet connected with your keys. Please add your EmailJS Service ID, Template ID, and Public Key in portfolioData.ts to enable direct email delivery."
+        });
+      } else {
+        setFormStatus({
+          type: "error",
+          message: "Failed to send email. Please check your network or try again."
+        });
+      }
     }
   };
 

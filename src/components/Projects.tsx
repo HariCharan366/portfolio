@@ -45,6 +45,16 @@ export const Projects: React.FC = () => {
                         {tech}
                       </span>
                     ))}
+                    {project.techStack.backend?.map((tech, tIdx) => (
+                      <span className="tech-pill" key={`be-${tIdx}`}>
+                        {tech}
+                      </span>
+                    ))}
+                    {project.techStack.database?.map((tech, tIdx) => (
+                      <span className="tech-pill" key={`db-${tIdx}`}>
+                        {tech}
+                      </span>
+                    ))}
                     {project.techStack.tools?.map((tech, tIdx) => (
                       <span className="tech-pill" key={`tool-${tIdx}`}>
                         {tech}

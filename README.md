@@ -52,11 +52,17 @@ B.Tech Computer Science and Engineering student at K L E F Deemed To Be Universi
 
 ## 📂 Featured Projects
 
-### **Quiz Builder**
-*An interactive quiz-building web application to create, customize, and attempt quizzes dynamically with responsive feedback and scoring.*
-- **Live Demo:** [https://haricharan366.github.io/Quizbuilder/](https://haricharan366.github.io/Quizbuilder/)
-- **Source Code:** [https://github.com/HariCharan366/Quizbuilder](https://github.com/HariCharan366/Quizbuilder)
-- **Technologies:** JavaScript, HTML5, CSS3, GitHub Pages
+### **QuizBuilder – Secure Online Examination System**
+*A production-grade, full-stack online examination platform engineered for secure academic and institutional testing with MongoDB Atlas backend, JWT authentication, browser lockdown, and live multi-device admin monitoring.*
+- **Live Demo:** [https://quizbuilder-sigma.vercel.app/](https://quizbuilder-sigma.vercel.app/)
+- **Source Code:** [https://github.com/HariCharan366/QuizBuilderDB](https://github.com/HariCharan366/QuizBuilderDB)
+- **Technologies:** Node.js, Express.js, MongoDB Atlas (Mongoose), JavaScript (ES6+), HTML5, CSS3, JWT Auth, REST APIs, Vercel, Render
+- **Key Features:**
+  - Full-screen lockdown with anti-cheat violation tracker (auto-submits on 3 tab switches)
+  - 40-question randomized sampling engine with answer keys shielded on server
+  - Real-time auto-saving of student selections to MongoDB Atlas
+  - Centralized multi-device Admin Dashboard with 9 real-time metrics and candidate roster
+  - RFC 4180 CSV question bulk import and instant certified score evaluation
 
 
 ---
