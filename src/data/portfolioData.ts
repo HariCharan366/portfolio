@@ -41,6 +41,7 @@ export interface EducationItem {
   image: string;
   imageWidth?: number;
   imageHeight?: number;
+  imageFit?: "cover" | "contain";
 }
 
 export interface CertificationItem {
@@ -291,9 +292,10 @@ export const portfolioData: PortfolioConfig = {
       timeline: "2025 – 2029 | Pursuing",
       gpa: "9.1 / 10",
       status: "Pursuing",
-      image: "/assets/images/university-logo.webp",
-      imageWidth: 400,
-      imageHeight: 400
+      image: "/assets/images/university.jpg",
+      imageWidth: 493,
+      imageHeight: 369,
+      imageFit: "cover"
     },
     {
       degree: "Class XII",

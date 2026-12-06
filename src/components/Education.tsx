@@ -17,7 +17,7 @@ export const Education: React.FC = () => {
       <div className="box-container">
         {education.map((item, index) => (
           <div className="box" key={index}>
-            <div className="image">
+            <div className={item.imageFit === "cover" ? "image image--cover" : "image"}>
               <img
                 draggable="false"
                 src={item.image}

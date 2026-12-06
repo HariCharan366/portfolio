@@ -19,7 +19,7 @@ export const About: React.FC = () => {
               alt={personal.fullName}
               className="about-profile-img"
               width={800}
-              height={960}
+              height={1263}
               loading="lazy"
             />
           </div>

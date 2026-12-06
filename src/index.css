@@ -611,6 +611,15 @@ header .navbar ul li a:hover {
   height: 100%;
 }
 
+.education .box-container .box .image--cover {
+  padding: 0;
+  border-right: none;
+}
+
+.education .box-container .box .image--cover img {
+  object-fit: cover;
+}
+
 .education .box-container .box .content {
   display: flex;
   flex-direction: column;
