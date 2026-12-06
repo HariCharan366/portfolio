@@ -18,13 +18,16 @@ export const About: React.FC = () => {
               src={personal.aboutImage}
               alt={personal.fullName}
               className="about-profile-img"
+              width={800}
+              height={1263}
+              loading="lazy"
             />
           </div>
         </div>
 
         <div className="content">
           <h3>I'm {personal.compactName}</h3>
-          <span className="tag">B.Tech CSE Student | Innovation-driven Technologist</span>
+          <span className="tag">{personal.title}</span>
 
           {personal.aboutBio.map((paragraph, index) => (
             <p key={index} className="bio-text">

@@ -5,9 +5,9 @@ export const Projects: React.FC = () => {
   const { projects } = portfolioData;
 
   return (
-    <section className="work" id="work">
+    <section className="projects" id="projects">
       <h2 className="heading">
-        <i className="fas fa-laptop-code" aria-hidden="true"></i> Projects <span>Made</span>
+        <i className="fas fa-laptop-code" aria-hidden="true"></i> Featured <span>Projects</span>
       </h2>
 
       <div className="box-container">
@@ -18,6 +18,9 @@ export const Projects: React.FC = () => {
                 draggable="false"
                 src={project.image}
                 alt={`${project.title} Interface Preview`}
+                width={1376}
+                height={768}
+                loading="lazy"
               />
             </div>
 
@@ -40,31 +43,13 @@ export const Projects: React.FC = () => {
                 <div className="tech-stack">
                   <strong>Tech Stack:</strong>
                   <div className="tag-cloud">
-                    {project.techStack.frontend?.map((tech, tIdx) => (
-                      <span className="tech-pill" key={`fe-${tIdx}`}>
-                        {tech}
-                      </span>
-                    ))}
-                    {project.techStack.backend?.map((tech, tIdx) => (
-                      <span className="tech-pill" key={`be-${tIdx}`}>
-                        {tech}
-                      </span>
-                    ))}
-                    {project.techStack.database?.map((tech, tIdx) => (
-                      <span className="tech-pill" key={`db-${tIdx}`}>
-                        {tech}
-                      </span>
-                    ))}
-                    {project.techStack.tools?.map((tech, tIdx) => (
-                      <span className="tech-pill" key={`tool-${tIdx}`}>
-                        {tech}
-                      </span>
-                    ))}
-                    {project.techStack.architecture?.map((tech, tIdx) => (
-                      <span className="tech-pill" key={`arch-${tIdx}`}>
-                        {tech}
-                      </span>
-                    ))}
+                    {Object.entries(project.techStack).flatMap(([category, techs]) =>
+                      (techs ?? []).map((tech, tIdx) => (
+                        <span className="tech-pill" key={`${category}-${tIdx}`}>
+                          {tech}
+                        </span>
+                      ))
+                    )}
                   </div>
                 </div>
 

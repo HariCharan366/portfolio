@@ -132,7 +132,7 @@ export const Contact: React.FC = () => {
       if (!hasConfiguredKeys) {
         setFormStatus({
           type: "error",
-          message: "EmailJS is not yet connected with your keys. Please add your EmailJS Service ID, Template ID, and Public Key in portfolioData.ts to enable direct email delivery."
+          message: "Couldn't send your message. Please email me directly."
         });
       } else {
         setFormStatus({
@@ -156,6 +156,9 @@ export const Contact: React.FC = () => {
               draggable="false"
               src="/assets/images/contact.avif"
               alt="Get in Touch"
+              width={740}
+              height={555}
+              loading="lazy"
             />
 
             <div className="contact-badges">

@@ -22,6 +22,9 @@ export const Education: React.FC = () => {
                 draggable="false"
                 src={item.image}
                 alt={`${item.institution}`}
+                width={item.imageWidth}
+                height={item.imageHeight}
+                loading="lazy"
               />
             </div>
             <div className="content">

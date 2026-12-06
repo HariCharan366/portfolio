@@ -12,6 +12,7 @@ export interface ProjectItem {
   description: string;
   features: string[];
   techStack: {
+    ai?: string[];
     frontend?: string[];
     backend?: string[];
     database?: string[];
@@ -33,6 +34,8 @@ export interface EducationItem {
   gpa: string;
   status: string;
   image: string;
+  imageWidth?: number;
+  imageHeight?: number;
 }
 
 export interface CertificationItem {
@@ -49,6 +52,8 @@ export interface PortfolioConfig {
     fullName: string;
     compactName: string;
     title: string;
+    roleLine: string;
+    tagline: string;
     college: string;
     degree: string;
     branch: string;
@@ -95,11 +100,17 @@ export interface PortfolioConfig {
   };
 }
 
+// Single source of truth for role/tagline used across title, Hero, and About
+const ROLE_LINE = "AI & Full Stack Developer";
+const TAGLINE = "B.Tech CSE Student";
+
 export const portfolioData: PortfolioConfig = {
   personal: {
     fullName: "Hari Charan Sai Vignesh Dudiki",
     compactName: "Hari Charan",
-    title: "B.Tech CSE Student | AI & Full Stack Development | Innovation-driven Technologist",
+    title: `${ROLE_LINE} | ${TAGLINE}`,
+    roleLine: ROLE_LINE,
+    tagline: TAGLINE,
     college: "K L E F Deemed To Be University",
     degree: "Bachelor of Technology",
     branch: "Computer Science and Engineering (CSE)",
@@ -108,10 +119,10 @@ export const portfolioData: PortfolioConfig = {
     phone: "+91 9392212378",
     location: "Vijayawada, India",
     intro:
-      "B.Tech CSE student at KL University with foundational knowledge in Python, Java, JavaScript, and software development, passionate about building practical digital solutions and modern web applications.",
+      "B.Tech CSE student at KL University with foundational knowledge in Python, Java, JavaScript, and full-stack development, passionate about building practical digital solutions and AI-powered web applications.",
     aboutBio: [
-      "B.Tech CSE student with foundational knowledge of Python, Java, JavaScript, HTML5, CSS3, Data Structures and Algorithms, Object-Oriented Programming, and software development.",
-      "Experienced in applying programming and problem-solving skills through academic and personal projects. Strong interest in front-end development, scripting, debugging, and building practical software solutions.",
+      "B.Tech CSE student with foundational knowledge of Python, Java, JavaScript, TypeScript, HTML5, CSS3, Data Structures and Algorithms, Object-Oriented Programming, and full-stack software development.",
+      "Experienced in applying programming and problem-solving skills through academic and personal projects. Strong interest in full-stack web applications, AI API integration, debugging, and building practical software solutions.",
       "Adaptable and eager to learn new technologies while contributing to collaborative software development teams."
     ],
     github: "https://github.com/HariCharan366",
@@ -119,8 +130,8 @@ export const portfolioData: PortfolioConfig = {
     telegram: "https://t.me/haricharan0007",
     telegramUsername: "haricharan0007",
     resumeUrl: "/Resume.pdf",
-    heroImage: "/assets/images/My_Pic.png",
-    aboutImage: "/assets/images/Pic.jpeg"
+    heroImage: "/assets/images/My_Pic.webp",
+    aboutImage: "/assets/images/Pic.webp"
   },
 
   navigation: [
@@ -128,27 +139,52 @@ export const portfolioData: PortfolioConfig = {
     { label: "About", href: "#about" },
     { label: "Education", href: "#education" },
     { label: "Skills", href: "#skills" },
-    { label: "Projects", href: "#work" },
+    { label: "Projects", href: "#projects" },
     { label: "Contact", href: "#contact" }
   ],
 
-  // Skills section: 100% updated as per resume
   skills: {
     displayMode: "active",
     notice: "",
     categories: [
       {
         category: "Programming Languages",
-        skills: ["Python", "Java", "JavaScript", "C/C++"]
+        skills: ["Python", "Java", "JavaScript", "TypeScript", "C/C++"]
       },
       {
-        category: "Web Technologies",
+        category: "Web & Full Stack",
         skills: [
+          "React",
+          "Next.js",
+          "Node.js",
+          "Express",
           "HTML5",
           "CSS3",
-          "JavaScript",
-          "Front-End Development",
           "Responsive Web Design"
+        ]
+      },
+      {
+        category: "AI & LLM Integration",
+        skills: [
+          "Google Gemini API",
+          "Groq & OpenRouter APIs",
+          "Multi-Provider LLM Failover",
+          "Prompt Engineering",
+          "Structured Output Validation (Zod)"
+        ]
+      },
+      {
+        category: "Databases & Tools",
+        skills: [
+          "MongoDB",
+          "PostgreSQL",
+          "SQL / MySQL",
+          "Prisma",
+          "Git",
+          "GitHub",
+          "REST APIs",
+          "VS Code",
+          "Linux"
         ]
       },
       {
@@ -156,46 +192,14 @@ export const portfolioData: PortfolioConfig = {
         skills: [
           "Data Structures & Algorithms",
           "Object-Oriented Programming (OOP)",
-          "Programming Fundamentals",
-          "Problem Solving",
-          "Debugging",
-          "Complexity Analysis"
-        ]
-      },
-      {
-        category: "OOP Concepts",
-        skills: [
-          "Classes & Objects",
-          "Encapsulation",
-          "Inheritance",
-          "Polymorphism",
-          "Abstraction"
-        ]
-      },
-      {
-        category: "Tools & Technologies",
-        skills: [
-          "Git",
-          "GitHub",
-          "VS Code",
-          "Linux",
-          "JSON",
-          "REST APIs",
-          "SQL / MySQL"
-        ]
-      },
-      {
-        category: "Software Development",
-        skills: [
-          "Software Development",
-          "Scripting",
+          "Complexity Analysis",
           "Testing",
           "Debugging",
           "Version Control"
         ]
       },
       {
-        category: "🤝 Soft Skills",
+        category: "Soft Skills",
         skills: [
           "Leadership",
           "Team Management",
@@ -207,21 +211,52 @@ export const portfolioData: PortfolioConfig = {
     ]
   },
 
-  // Projects section: QuizBuilder Full-Stack with MongoDB backend
   projects: [
+    {
+      id: "ai-travel-planner",
+      title: "TravelMate AI – AI Trip Planner & Route Maps",
+      subtitle: "Multi-Provider AI Itinerary Generator & Travel Workspace",
+      description:
+        "An AI-powered travel planner that generates day-by-day itineraries validated against the user's trip budget. It orchestrates a 4-stage AI pipeline across Gemini, Groq, OpenRouter, and Cloudflare Workers AI with a deterministic rule-based fallback, Zod checks, and PostgreSQL caching. Trips include live weather forecasts, multi-currency budget tracking, interactive route maps, and PDF or calendar export.",
+      features: [
+        "4-stage AI pipeline (Researcher, Builder, Budget Optimizer, Critic) with multi-provider failover and built-in fallback",
+        "SSE-streaming grounded Trip Advisor that proposes preview diffs before updating the itinerary in PostgreSQL",
+        "7-category budget planner with Recharts charts, style estimates, and live Frankfurter ECB currency conversion",
+        "Live Open-Meteo weather forecasts (with historical archive fallback) and daily pacing recommendations",
+        "Interactive Leaflet OpenStreetMap route map with numbered stops, intercity transit estimates, and Google Maps links",
+        "Revocable public share links, client-side PDF and .ics calendar exports, and Argon2id cookie authentication"
+      ],
+      techStack: {
+        ai: [
+          "Google Gemini",
+          "Groq",
+          "OpenRouter",
+          "Cloudflare Workers AI",
+          "4-Stage Critic Pipeline"
+        ],
+        frontend: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS", "Leaflet", "Recharts"],
+        backend: ["Next.js Route Handlers", "Zod v4", "SSE Streaming", "Argon2id Auth"],
+        database: ["PostgreSQL", "Prisma 7"],
+        tools: ["Open-Meteo API", "Frankfurter FX API", "OpenStreetMap / Nominatim", "Vercel", "Docker"]
+      },
+      image: "/assets/images/travel-planner.jpg",
+      repoUrl: "https://github.com/HariCharan366/AI-TravelPlanner-",
+      liveDemoUrl: "https://travelplanner-ai-seven.vercel.app/",
+      status: "Featured AI Project"
+    },
     {
       id: "quiz-builder",
       title: "QuizBuilder – Secure Online Examination System",
       subtitle: "Full-Stack Examination Platform & Admin Dashboard",
       description:
-        "A production-grade, full-stack online examination platform engineered for secure testing. Features full-screen browser lockdown, anti-cheat violation tracking, server-side 40-question randomized sampling, certified backend evaluation against MongoDB Atlas, and a centralized multi-device Admin Dashboard with live monitoring.",
+        "A full-stack online examination platform with secure full-screen exams and an admin dashboard. Students take randomized 40-question tests with anti-cheat monitoring; answer keys stay on the server and scores are evaluated by the backend. Admins manage candidates, import questions from CSV and monitor results.",
       features: [
-        "Fullscreen browser lockdown & anti-cheat engine: logs warnings and auto-submits on 3 tab-switch or window-blur violations",
-        "Server-side 40-question randomized sampling with answer keys shielded from client inspection",
-        "Real-time progressive option auto-saving directly to MongoDB Atlas cluster during exams",
-        "Certified backend score evaluation, attempt history, and instant performance breakdown",
-        "Centralized Admin Portal with 9 dynamic MongoDB metrics, candidate roster management, and RFC 4180 CSV question import",
-        "Decoupled full-stack architecture with JWT authentication, role-based access control, and production deployment"
+        "Full-screen lockdown that logs tab-switch/window-blur violations and auto-submits on the 3rd",
+        "Server-side random selection of 40 questions; answer keys never reach the browser",
+        "Answers auto-saved to MongoDB Atlas during the exam",
+        "Backend score evaluation with attempt history and result breakdown",
+        "Admin dashboard with live metrics, candidate management and CSV question import",
+        "JWT authentication with role-based access (student/admin)"
       ],
       techStack: {
         frontend: ["JavaScript (ES6+)", "HTML5", "CSS3 / Responsive UI"],
@@ -237,7 +272,6 @@ export const portfolioData: PortfolioConfig = {
     }
   ],
 
-  // Education section: updated as per resume with GPA and photos from image folder
   education: [
     {
       degree: "Bachelor of Technology in Computer Science and Engineering",
@@ -246,7 +280,9 @@ export const portfolioData: PortfolioConfig = {
       timeline: "2025 – 2029 | Pursuing",
       gpa: "9.1 / 10",
       status: "Pursuing",
-      image: "/assets/images/university.jpg"
+      image: "/assets/images/university.jpg",
+      imageWidth: 493,
+      imageHeight: 369
     },
     {
       degree: "Class XII",
@@ -255,7 +291,9 @@ export const portfolioData: PortfolioConfig = {
       timeline: "2023 – 2025 | Completed",
       gpa: "8.8 / 10",
       status: "Completed",
-      image: "/assets/images/college.jpg"
+      image: "/assets/images/college.jpg",
+      imageWidth: 447,
+      imageHeight: 447
     },
     {
       degree: "Class X",
@@ -264,7 +302,9 @@ export const portfolioData: PortfolioConfig = {
       timeline: "2022 – 2023 | Completed",
       gpa: "8.4 / 10",
       status: "Completed",
-      image: "/assets/images/school.jpg"
+      image: "/assets/images/school.jpg",
+      imageWidth: 200,
+      imageHeight: 200
     }
   ],
 
@@ -275,15 +315,19 @@ export const portfolioData: PortfolioConfig = {
         title: "MongoDB Node.js Developer",
         issuer: "MongoDB",
         icon: "fas fa-database",
-        badge: "Verified Certification",
-        description: "Certified proficiency in MongoDB document databases, CRUD operations, indexing, and building backend services with Node.js."
+        badge: "MongoDB Developer",
+        credentialUrl: "",
+        description:
+          "Covers MongoDB CRUD operations, document schema design, indexing, aggregation, and integrating Node.js applications with MongoDB."
       },
       {
         title: "Linguaskill Business English",
         issuer: "Cambridge Assessment English",
         icon: "fas fa-language",
-        badge: "Business English Proficiency",
-        description: "Official Cambridge Assessment certifying business communication, professional writing, and workplace English fluency."
+        badge: "Business English",
+        credentialUrl: "",
+        description:
+          "Cambridge English assessment evaluating reading, listening, writing, and speaking skills in business and workplace contexts."
       }
     ]
   },
@@ -295,10 +339,10 @@ export const portfolioData: PortfolioConfig = {
     linkedin: "https://www.linkedin.com/in/dudiki-hari-charan/",
     telegram: "https://t.me/haricharan0007",
     location: "Vijayawada, India",
-    // Endpoint for automatic email delivery to haricharandudiki@gmail.com
-    formspreeEndpoint: "",
-    emailjsServiceId: "service_whiax2k",
-    emailjsTemplateId: "template_3h40l99",
-    emailjsPublicKey: "4axInhIyZurDjQxCn"
+    // Configure keys in .env (VITE_EMAILJS_*) for direct email delivery
+    formspreeEndpoint: import.meta.env.VITE_FORMSPREE_ENDPOINT || "",
+    emailjsServiceId: import.meta.env.VITE_EMAILJS_SERVICE_ID || "",
+    emailjsTemplateId: import.meta.env.VITE_EMAILJS_TEMPLATE_ID || "",
+    emailjsPublicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY || ""
   }
 };

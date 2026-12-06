@@ -14,8 +14,9 @@ export const Navbar: React.FC = () => {
   };
 
   useEffect(() => {
+    const sections = portfolioData.navigation.map((item) => item.href.replace("#", ""));
+
     const handleScroll = () => {
-      const sections = ["home", "about", "education", "skills", "work", "contact"];
       const scrollPosition = window.scrollY + 200;
 
       for (let i = sections.length - 1; i >= 0; i--) {
@@ -39,9 +40,11 @@ export const Navbar: React.FC = () => {
     <header>
       <a href="#home" className="logo" onClick={closeMenu} aria-label="Hari Charan Portfolio Home">
         <img
-          src="/assets/images/logo.png"
+          src="/assets/images/logo.webp"
           alt="Hari Charan Logo"
           className="site-logo"
+          width={42}
+          height={42}
         />
         <span>{portfolioData.personal.compactName}</span>
       </a>

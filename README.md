@@ -1,6 +1,6 @@
 # Hari Charan Sai Vignesh Dudiki
 
-**B.Tech Computer Science & Engineering Student | Innovation-driven Technologist**
+**AI & Full Stack Developer | B.Tech Computer Science & Engineering Student**
 
 📍 Vijayawada, Andhra Pradesh, India  
 📧 [haricharandudiki@gmail.com](mailto:haricharandudiki@gmail.com)  
@@ -8,12 +8,13 @@
 💼 [LinkedIn Profile](https://www.linkedin.com/in/dudiki-hari-charan/)  
 🐙 [GitHub Profile](https://github.com/HariCharan366)  
 ✈️ [Telegram: @haricharan0007](https://t.me/haricharan0007)  
+🌐 [Live Portfolio](https://haricharandudiki.vercel.app/)
 
 ---
 
 ## 👨‍💻 Professional Summary
 
-B.Tech Computer Science and Engineering student at K L E F Deemed To Be University with a strong foundation in Python, Java, JavaScript, Data Structures and Algorithms, Object-Oriented Programming, and modern web technologies. Passionate about applying problem-solving skills to real-world software development, building responsive front-end experiences, debugging, and continuous learning.
+AI & Full Stack Developer and B.Tech Computer Science and Engineering student at K L E F Deemed To Be University with a foundation in Python, Java, JavaScript, TypeScript, React, Next.js, Node.js, Express, and databases (MongoDB, PostgreSQL, MySQL). Experienced in building full-stack web applications and multi-provider AI integrations through academic and personal projects.
 
 ---
 
@@ -41,29 +42,38 @@ B.Tech Computer Science and Engineering student at K L E F Deemed To Be Universi
 
 ## 🛠️ Technical Skills
 
-- **Programming Languages:** Python, Java, JavaScript, TypeScript, C
-- **Web Technologies:** React.js, HTML5, CSS3, Vanilla CSS, Responsive Web Design
-- **Core Computer Science:** Data Structures & Algorithms (DSA), Object-Oriented Programming (OOP)
-- **Software Development:** Front-End Development, Automation Scripting, Code Debugging
-- **Developer Tools:** Git, GitHub, VS Code, Vite, Node.js
-- **Soft Skills:** Analytical Problem Solving, Collaborative Teamwork, Fast Adaptability, Continuous Learning
+- **Programming Languages:** Python, Java, JavaScript, TypeScript, C/C++
+- **Web & Full Stack:** React, Next.js, Node.js, Express, HTML5, CSS3, Responsive Web Design
+- **AI & LLM Integration:** Google Gemini API, Groq & OpenRouter APIs, Multi-Provider LLM Failover, Prompt Engineering, Structured Output Validation (Zod)
+- **Databases & Tools:** MongoDB, PostgreSQL, SQL / MySQL, Prisma, Git, GitHub, REST APIs, VS Code, Linux
+- **Core Computer Science:** Data Structures & Algorithms, Object-Oriented Programming (OOP), Complexity Analysis, Testing, Debugging, Version Control
+- **Soft Skills:** Leadership, Team Management, Collaboration, Problem Solving, Adaptability
 
 ---
 
 ## 📂 Featured Projects
 
-### **QuizBuilder – Secure Online Examination System**
-*A production-grade, full-stack online examination platform engineered for secure academic and institutional testing with MongoDB Atlas backend, JWT authentication, browser lockdown, and live multi-device admin monitoring.*
+### 1. **TravelMate AI – AI Trip Planner & Route Maps**
+*An AI-powered travel planner that generates day-by-day itineraries validated against the user's trip budget, combining a 4-stage AI pipeline with live weather forecasts, multi-currency tracking, interactive route maps, and PDF or calendar export.*
+- **Live Demo:** [https://travelplanner-ai-seven.vercel.app/](https://travelplanner-ai-seven.vercel.app/)
+- **Source Code:** [https://github.com/HariCharan366/AI-TravelPlanner-](https://github.com/HariCharan366/AI-TravelPlanner-)
+- **Technologies:** Next.js 16, React 19, TypeScript, Tailwind CSS, Leaflet, Recharts, PostgreSQL, Prisma 7, Google Gemini, Groq, OpenRouter, Cloudflare Workers AI, Zod v4, Open-Meteo API, Frankfurter FX API
+
+### 2. **QuizBuilder – Secure Online Examination System**
+*A full-stack online examination platform with secure full-screen exams and an admin dashboard. Students take randomized 40-question tests with anti-cheat monitoring while answer keys stay on the server and scores are evaluated by the backend.*
 - **Live Demo:** [https://quizbuilder-sigma.vercel.app/](https://quizbuilder-sigma.vercel.app/)
 - **Source Code:** [https://github.com/HariCharan366/QuizBuilderDB](https://github.com/HariCharan366/QuizBuilderDB)
-- **Technologies:** Node.js, Express.js, MongoDB Atlas (Mongoose), JavaScript (ES6+), HTML5, CSS3, JWT Auth, REST APIs, Vercel, Render
-- **Key Features:**
-  - Full-screen lockdown with anti-cheat violation tracker (auto-submits on 3 tab switches)
-  - 40-question randomized sampling engine with answer keys shielded on server
-  - Real-time auto-saving of student selections to MongoDB Atlas
-  - Centralized multi-device Admin Dashboard with 9 real-time metrics and candidate roster
-  - RFC 4180 CSV question bulk import and instant certified score evaluation
+- **Technologies:** Node.js, Express.js, MongoDB Atlas, Mongoose ODM, Aggregation Pipelines, JWT Auth, JavaScript (ES6+), HTML5, CSS3, Vercel, Render
 
+---
+
+## ⚙️ Environment Setup
+
+Copy `.env.example` to `.env` and add your EmailJS keys for contact form delivery:
+
+```bash
+cp .env.example .env
+```
 
 ---
 

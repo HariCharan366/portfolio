@@ -17,7 +17,7 @@ export const Hero: React.FC = () => {
         </h2>
 
         <p className="title-role">
-          B.Tech CSE Student | <span>Innovation-driven Technologist</span>
+          {personal.roleLine} | <span>{personal.tagline}</span>
         </p>
 
         <p className="intro-text">{personal.intro}</p>
@@ -26,6 +26,23 @@ export const Hero: React.FC = () => {
           <a href="#about" className="btn" aria-label="Learn more about me">
             <span>About Me</span>
             <i className="fas fa-arrow-circle-down" aria-hidden="true"></i>
+          </a>
+
+          <a href="#projects" className="btn-secondary" aria-label="View my projects">
+            <span>View Projects</span>
+            <i className="fas fa-laptop-code" aria-hidden="true"></i>
+          </a>
+
+          <a
+            href={personal.resumeUrl}
+            download="Hari_Charan_Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-secondary"
+            aria-label="Download Resume PDF"
+          >
+            <span>Download Resume</span>
+            <i className="fas fa-file-download" aria-hidden="true"></i>
           </a>
         </div>
 
@@ -83,6 +100,8 @@ export const Hero: React.FC = () => {
           className="hero-img"
           src={personal.heroImage}
           alt={personal.fullName}
+          width={800}
+          height={1170}
         />
       </div>
     </section>
