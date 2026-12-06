@@ -23,21 +23,19 @@ export const Hero: React.FC = () => {
         <p className="intro-text">{personal.intro}</p>
 
         <div className="btn-wrap">
-          <a href="#about" className="btn" aria-label="Learn more about me">
-            <span>About Me</span>
-            <i className="fas fa-arrow-circle-down" aria-hidden="true"></i>
-          </a>
-
-          <a href="#projects" className="btn-secondary" aria-label="View my projects">
+          <a href="#projects" className="btn" aria-label="View my projects">
             <span>View Projects</span>
             <i className="fas fa-laptop-code" aria-hidden="true"></i>
+          </a>
+
+          <a href="#about" className="btn-secondary" aria-label="Learn more about me">
+            <span>About Me</span>
+            <i className="fas fa-arrow-circle-down" aria-hidden="true"></i>
           </a>
 
           <a
             href={personal.resumeUrl}
             download="Hari_Charan_Resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
             className="btn-secondary"
             aria-label="Download Resume PDF"
           >

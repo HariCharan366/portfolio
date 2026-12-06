@@ -10,10 +10,7 @@ export const Footer: React.FC = () => {
         <div className="box">
           <h3>{personal.fullName} Portfolio</h3>
           <p>
-            Thank you for visiting my personal portfolio website. Connect with me over socials or reach out directly.
-          </p>
-          <p style={{ marginTop: "1rem", color: "#ffae00", fontWeight: 700 }}>
-            Keep Rising 🚀
+            Thank you for visiting my personal portfolio website. Explore my projects or get in touch via the contact section above.
           </p>
         </div>
 
@@ -28,20 +25,7 @@ export const Footer: React.FC = () => {
         </div>
 
         <div className="box">
-          <h3>Contact Info</h3>
-          <p>
-            <i className="fas fa-phone" aria-hidden="true"></i> {personal.phone}
-          </p>
-          <p>
-            <i className="fas fa-envelope" aria-hidden="true"></i> {personal.email}
-          </p>
-          <p>
-            <i className="fas fa-university" aria-hidden="true"></i> {personal.college}
-          </p>
-          <p>
-            <i className="fas fa-map-marked-alt" aria-hidden="true"></i> {personal.location}
-          </p>
-
+          <h3>Connect</h3>
           <div className="share">
             <a
               href={personal.linkedin}
@@ -58,11 +42,6 @@ export const Footer: React.FC = () => {
               rel="noopener noreferrer"
             ></a>
             <a
-              href={`mailto:${personal.email}`}
-              className="fas fa-envelope"
-              aria-label="Mail"
-            ></a>
-            <a
               href={personal.telegram}
               className="fab fa-telegram-plane"
               aria-label="Telegram"
@@ -74,8 +53,7 @@ export const Footer: React.FC = () => {
       </div>
 
       <div className="credit">
-        Designed with <i className="fa fa-heart heart-icon" aria-hidden="true"></i> by{" "}
-        <a href="#home">{personal.fullName}</a>
+        Designed &amp; built by <a href="#home">{personal.compactName}</a>
       </div>
     </footer>
   );

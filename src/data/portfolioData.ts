@@ -21,6 +21,11 @@ export interface ProjectItem {
     general?: string[];
   };
   image: string;
+  images?: {
+    src: string;
+    alt: string;
+    label?: string;
+  }[];
   repoUrl?: string;
   liveDemoUrl?: string;
   status: string;
@@ -149,10 +154,12 @@ export const portfolioData: PortfolioConfig = {
     categories: [
       {
         category: "Programming Languages",
+        icon: "code",
         skills: ["Python", "Java", "JavaScript", "TypeScript", "C/C++"]
       },
       {
         category: "Web & Full Stack",
+        icon: "globe",
         skills: [
           "React",
           "Next.js",
@@ -165,6 +172,7 @@ export const portfolioData: PortfolioConfig = {
       },
       {
         category: "AI & LLM Integration",
+        icon: "brain",
         skills: [
           "Google Gemini API",
           "Groq & OpenRouter APIs",
@@ -175,6 +183,7 @@ export const portfolioData: PortfolioConfig = {
       },
       {
         category: "Databases & Tools",
+        icon: "database",
         skills: [
           "MongoDB",
           "PostgreSQL",
@@ -189,6 +198,7 @@ export const portfolioData: PortfolioConfig = {
       },
       {
         category: "Core Computer Science",
+        icon: "wrench",
         skills: [
           "Data Structures & Algorithms",
           "Object-Oriented Programming (OOP)",
@@ -200,6 +210,7 @@ export const portfolioData: PortfolioConfig = {
       },
       {
         category: "Soft Skills",
+        icon: "users",
         skills: [
           "Leadership",
           "Team Management",
@@ -280,9 +291,9 @@ export const portfolioData: PortfolioConfig = {
       timeline: "2025 – 2029 | Pursuing",
       gpa: "9.1 / 10",
       status: "Pursuing",
-      image: "/assets/images/university.jpg",
-      imageWidth: 493,
-      imageHeight: 369
+      image: "/assets/images/university-logo.webp",
+      imageWidth: 400,
+      imageHeight: 400
     },
     {
       degree: "Class XII",
@@ -291,9 +302,9 @@ export const portfolioData: PortfolioConfig = {
       timeline: "2023 – 2025 | Completed",
       gpa: "8.8 / 10",
       status: "Completed",
-      image: "/assets/images/college.jpg",
-      imageWidth: 447,
-      imageHeight: 447
+      image: "/assets/images/college-logo.webp",
+      imageWidth: 400,
+      imageHeight: 400
     },
     {
       degree: "Class X",
@@ -302,9 +313,9 @@ export const portfolioData: PortfolioConfig = {
       timeline: "2022 – 2023 | Completed",
       gpa: "8.4 / 10",
       status: "Completed",
-      image: "/assets/images/school.jpg",
-      imageWidth: 200,
-      imageHeight: 200
+      image: "/assets/images/school-logo.webp",
+      imageWidth: 400,
+      imageHeight: 400
     }
   ],
 

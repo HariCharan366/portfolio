@@ -594,16 +594,19 @@ header .navbar ul li a:hover {
 }
 
 .education .box-container .box .image {
-  flex: 0 0 24rem;
-  min-height: 18rem;
-  background: #f1f5f9;
+  flex: 0 0 18rem;
+  height: 18rem;
+  aspect-ratio: 1 / 1;
+  background: #ffffff;
+  border-right: 1px solid #e2e8f0;
+  padding: 1.2rem;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .education .box-container .box img {
-  object-fit: cover;
+  object-fit: contain;
   width: 100%;
   height: 100%;
 }
@@ -666,7 +669,7 @@ header .navbar ul li a:hover {
   color: #fff;
   border-radius: 1rem;
   width: 100%;
-  max-width: 1200px;
+  max-width: 1080px;
   margin: 2rem auto;
 }
 
@@ -693,7 +696,7 @@ header .navbar ul li a:hover {
 
 .skills .container .row {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 2.2rem;
   justify-items: stretch;
   align-items: stretch;
@@ -706,6 +709,7 @@ header .navbar ul li a:hover {
   padding: 2.5rem 2rem 2rem 2rem;
   display: flex;
   flex-direction: column;
+  height: 100%;
   transition: box-shadow 0.2s, transform 0.2s;
 }
 
@@ -812,6 +816,65 @@ header .navbar ul li a:hover {
   overflow: hidden;
   background: #09011b;
   position: relative;
+}
+
+.projects .box-container .box .img-container--dual {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.3rem;
+  background: #0f172a;
+}
+
+.projects .box-container .box .img-slot {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0f172a;
+}
+
+.projects .box-container .box .img-slot-label {
+  position: absolute;
+  left: 0.8rem;
+  bottom: 0.8rem;
+  background: rgba(15, 23, 42, 0.85);
+  color: #f8fafc;
+  font-size: 1.15rem;
+  font-weight: 700;
+  padding: 0.3rem 0.85rem;
+  border-radius: 0.4rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.projects .box-container .box .img-placeholder {
+  width: 100%;
+  height: 100%;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.6rem;
+  color: #cbd5e1;
+  background: linear-gradient(135deg, #0f172a, #1e1b4b);
+}
+
+.projects .box-container .box .img-placeholder i {
+  font-size: 2.6rem;
+  color: var(--accent-cyan);
+}
+
+.projects .box-container .box .img-placeholder-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.projects .box-container .box .img-placeholder code {
+  font-size: 1.05rem;
+  color: #94a3b8;
+  word-break: break-all;
 }
 
 .projects .box-container .box img {
@@ -1506,8 +1569,12 @@ form .button-area {
   }
 
   .education .box-container .box .image {
-    flex: 0 0 16rem;
+    flex: 0 0 auto;
     width: 100%;
+    height: 16rem;
+    aspect-ratio: auto;
+    border-right: none;
+    border-bottom: 1px solid #e2e8f0;
   }
 
   .projects .box-container .box .content {

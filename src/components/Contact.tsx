@@ -172,6 +172,20 @@ export const Contact: React.FC = () => {
               </a>
 
               <a
+                href={`tel:${contact.phone.replace(/\s+/g, "")}`}
+                className="contact-badge-item"
+                title="Call Phone"
+              >
+                <i className="fas fa-phone" aria-hidden="true"></i>
+                <span>{contact.phone}</span>
+              </a>
+
+              <div className="contact-badge-item">
+                <i className="fas fa-map-marked-alt" aria-hidden="true"></i>
+                <span>{contact.location}</span>
+              </div>
+
+              <a
                 href={contact.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"

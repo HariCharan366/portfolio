@@ -19,7 +19,7 @@ export const About: React.FC = () => {
               alt={personal.fullName}
               className="about-profile-img"
               width={800}
-              height={1263}
+              height={960}
               loading="lazy"
             />
           </div>
@@ -38,10 +38,10 @@ export const About: React.FC = () => {
           <div className="box-container">
             <div className="box">
               <p>
-                <span>email : </span> {personal.email}
+                <span>focus : </span> {personal.roleLine}
               </p>
               <p>
-                <span>place : </span> {personal.location}
+                <span>branch : </span> {personal.branch}
               </p>
             </div>
             <div className="box">

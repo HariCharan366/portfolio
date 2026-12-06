@@ -1,8 +1,13 @@
-import React from "react";
+import React, { useState } from "react";
 import { portfolioData } from "../data/portfolioData";
 
 export const Projects: React.FC = () => {
   const { projects } = portfolioData;
+  const [missingImages, setMissingImages] = useState<Record<string, boolean>>({});
+
+  const markMissing = (src: string) => {
+    setMissingImages((prev) => (prev[src] ? prev : { ...prev, [src]: true }));
+  };
 
   return (
     <section className="projects" id="projects">
@@ -13,16 +18,45 @@ export const Projects: React.FC = () => {
       <div className="box-container">
         {projects.map((project) => (
           <div className="box tilt" key={project.id}>
-            <div className="img-container">
-              <img
-                draggable="false"
-                src={project.image}
-                alt={`${project.title} Interface Preview`}
-                width={1376}
-                height={768}
-                loading="lazy"
-              />
-            </div>
+            {project.images && project.images.length > 0 ? (
+              <div className="img-container img-container--dual">
+                {project.images.map((shot) => (
+                  <div className="img-slot" key={shot.src}>
+                    {!missingImages[shot.src] ? (
+                      <>
+                        <img
+                          draggable="false"
+                          src={shot.src}
+                          alt={shot.alt}
+                          width={688}
+                          height={768}
+                          loading="lazy"
+                          onError={() => markMissing(shot.src)}
+                        />
+                        {shot.label && <span className="img-slot-label">{shot.label}</span>}
+                      </>
+                    ) : (
+                      <div className="img-placeholder">
+                        <i className="fas fa-image" aria-hidden="true"></i>
+                        <span className="img-placeholder-title">{shot.label || shot.alt}</span>
+                        <code>{`public${shot.src}`}</code>
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="img-container">
+                <img
+                  draggable="false"
+                  src={project.image}
+                  alt={`${project.title} Interface Preview`}
+                  width={1376}
+                  height={768}
+                  loading="lazy"
+                />
+              </div>
+            )}
 
             <div className="content">
               <div className="tag">
