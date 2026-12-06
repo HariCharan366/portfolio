@@ -1060,7 +1060,8 @@ form .form-group {
   width: 100%;
 }
 
-form i {
+form .field i,
+form .message i {
   position: absolute;
   top: 50%;
   left: 18px;
